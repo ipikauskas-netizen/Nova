@@ -1,0 +1,29 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  A10000000000000000000001 = {isa = PBXBuildFile; fileRef = A10000000000000000000011; };
+  A10000000000000000000002 = {isa = PBXBuildFile; fileRef = A10000000000000000000012; };
+  A10000000000000000000011 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NOVAApp.swift; sourceTree = "<group>"; };
+  A10000000000000000000012 = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+  A10000000000000000000013 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  A10000000000000000000014 = {isa = PBXFileReference; lastKnownFileType = wrapper.application; path = NOVA.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  A10000000000000000000021 = {isa = PBXGroup; children = (A10000000000000000000011, A10000000000000000000012, A10000000000000000000013,); path = NOVA; sourceTree = "<group>"; };
+  A10000000000000000000022 = {isa = PBXGroup; children = (A10000000000000000000021, A10000000000000000000023,); sourceTree = "<group>"; };
+  A10000000000000000000023 = {isa = PBXGroup; children = (A10000000000000000000014,); name = Products; sourceTree = "<group>"; };
+  A10000000000000000000031 = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000051; buildPhases = (A10000000000000000000041, A10000000000000000000042, A10000000000000000000043,); buildRules = (); dependencies = (); name = NOVA; productName = NOVA; productReference = A10000000000000000000014; productType = "com.apple.product-type.application"; };
+  A10000000000000000000032 = {isa = PBXProject; attributes = { LastUpgradeCheck = 1600; TargetAttributes = { A10000000000000000000031 = {CreatedOnToolsVersion = 16.0;};};}; buildConfigurationList = A10000000000000000000052; compatibilityVersion = "Xcode 14.0"; developmentRegion = ru; mainGroup = A10000000000000000000022; productRefGroup = A10000000000000000000023; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000031,); };
+  A10000000000000000000041 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001,); runOnlyForDeploymentPostprocessing = 0; };
+  A10000000000000000000042 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000002,); runOnlyForDeploymentPostprocessing = 0; };
+  A10000000000000000000043 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A10000000000000000000051 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000061, A10000000000000000000062,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  A10000000000000000000052 = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000063, A10000000000000000000064,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  A10000000000000000000061 = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = NOVA/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = app.nova.cosmic; PRODUCT_NAME = NOVA; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 15.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+  A10000000000000000000062 = {isa = XCBuildConfiguration; buildSettings = { CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = NOVA/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = app.nova.cosmic; PRODUCT_NAME = NOVA; SWIFT_VERSION = 5.0; IPHONEOS_DEPLOYMENT_TARGET = 15.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+  A10000000000000000000063 = {isa = XCBuildConfiguration; buildSettings = { }; name = Debug; };
+  A10000000000000000000064 = {isa = XCBuildConfiguration; buildSettings = { }; name = Release; };
+ };
+ rootObject = A10000000000000000000032;
+}

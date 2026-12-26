@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080910">
+<title>NOVA — Tendies Maker redesign demo</title>
+<style>
+:root{--bg:#07080e;--panel:rgba(255,255,255,.075);--panel2:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--muted:#9295a8;--white:#f7f7ff;--blue:#6c8cff;--violet:#a16bff;--orange:#ff9b67}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 18% 0%,rgba(93,76,180,.22),transparent 38%),radial-gradient(ellipse at 100% 35%,rgba(44,118,190,.16),transparent 36%),linear-gradient(180deg,#090a12,#06070c 70%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(1px 1px at 10% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 78% 18%,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 35% 44%,#b7caff 98%,transparent),radial-gradient(1px 1px at 88% 73%,#fff 98%,transparent),radial-gradient(1px 1px at 22% 82%,#fff 98%,transparent);background-size:230px 230px}
+.app{width:min(100%,520px);min-height:100dvh;margin:auto;padding:env(safe-area-inset-top) 18px calc(105px + env(safe-area-inset-bottom));position:relative}
+.status{height:42px;display:flex;justify-content:space-between;align-items:center;padding:0 7px;font-size:14px;color:#f4f4fa;font-weight:650;letter-spacing:.2px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:19px 2px 23px}
+.brand{font-size:29px;font-weight:800;letter-spacing:1.6px;background:linear-gradient(90deg,#fff,#b8c5ff 55%,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.subbrand{font-size:10px;letter-spacing:2.5px;color:#8f93aa;margin-top:3px}
+.round{width:43px;height:43px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:#a8b8ff;font-size:20px;display:grid;place-items:center;backdrop-filter:blur(20px)}
+.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-size:27px;margin:0 0 5px;font-weight:780;letter-spacing:-.6px}.lead{color:var(--muted);font-size:13px;margin-bottom:20px}
+.hero{padding:19px;border:1px solid rgba(164,172,255,.2);border-radius:25px;background:linear-gradient(135deg,rgba(117,131,255,.19),rgba(255,255,255,.055) 48%,rgba(161,107,255,.12));box-shadow:0 18px 50px #0008,inset 0 1px #ffffff18;backdrop-filter:blur(24px);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;right:-65px;top:-85px;border-radius:50%;background:radial-gradient(circle,rgba(155,127,255,.32),transparent 70%)}
+.hero-top{display:flex;justify-content:space-between;align-items:center;color:#c5caff;font-size:12px}.version{border:1px solid #ffffff20;border-radius:30px;padding:5px 9px;color:#d4d7ed}
+.hero-title{font-size:22px;font-weight:750;margin:17px 0 5px}.hero-desc{font-size:13px;color:#b5b8ca;line-height:1.45;max-width:260px}
+.stats{display:flex;gap:9px;margin-top:17px}.stat{background:#ffffff0b;border:1px solid #ffffff12;border-radius:14px;padding:10px 12px;flex:1}.stat b{display:block;font-size:17px}.stat span{font-size:10px;color:#a6a9bc}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 12px}.section-head b{font-size:16px}.section-head span{font-size:12px;color:#9da5d8}
+.actions{display:flex;gap:10px;margin:14px 0}.btn{border:0;border-radius:16px;padding:14px 16px;color:white;font-weight:650;font-size:14px;background:linear-gradient(110deg,#5b78ff,#9065ed);box-shadow:0 8px 24px #647aff35;flex:1}.btn.secondary{background:var(--panel);border:1px solid var(--line);box-shadow:none;color:#c7caff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{min-height:155px;border-radius:22px;padding:14px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.035));backdrop-filter:blur(20px);position:relative;overflow:hidden}.tile:after{content:"";position:absolute;width:100px;height:100px;right:-35px;bottom:-45px;border-radius:50%;background:radial-gradient(circle,rgba(116,139,255,.2),transparent 70%)}.tile-icon{width:39px;height:39px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#657dff55,#ae79ff44);border:1px solid #aeb8ff35;font-size:19px;margin-bottom:17px}.tile b{font-size:14px;display:block}.tile small{color:var(--muted);font-size:11px;display:block;margin-top:5px;line-height:1.35}
+.project{display:flex;align-items:center;gap:13px;padding:12px;border:1px solid var(--line);border-radius:19px;background:var(--panel2);margin-bottom:10px}.thumb{width:54px;height:72px;border-radius:12px;background:linear-gradient(145deg,#29375f,#111522 55%,#7753a6);display:grid;place-items:center;font-size:23px;flex-shrink:0}.project b{font-size:14px}.project small{display:block;color:var(--muted);font-size:11px;margin-top:5px}.chev{margin-left:auto;color:#9298b7;font-size:22px}
+.feed{display:grid;grid-template-columns:1fr 1fr;gap:12px}.post{border-radius:21px;border:1px solid var(--line);background:var(--panel2);overflow:hidden}.post-art{height:190px;background:radial-gradient(circle at 50% 35%,#7d74b9,#1b2036 55%,#0b0d16);display:grid;place-items:center;font-size:60px}.post:nth-child(2) .post-art{background:radial-gradient(circle at 50% 35%,#a56b53,#292039 58%,#0b0d16)}.post-info{padding:11px}.post-info b{font-size:13px}.post-info small{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+.setting{display:flex;align-items:center;padding:15px 3px;border-bottom:1px solid #ffffff12;gap:13px}.setting:last-child{border:0}.setting-icon{width:35px;height:35px;border-radius:12px;background:#758bff22;color:#9fb0ff;display:grid;place-items:center;font-size:17px}.setting b{font-size:14px}.setting small{display:block;color:var(--muted);font-size:11px;margin-top:4px}.setting .chev{font-size:18px}
+.glassbox{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:5px 15px;backdrop-filter:blur(22px)}
+.nav{position:fixed;z-index:5;bottom:calc(13px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 34px),485px);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;border:1px solid #ffffff24;border-radius:25px;background:rgba(30,31,43,.78);box-shadow:0 14px 40px #0009,inset 0 1px #ffffff18;backdrop-filter:blur(28px)}
+.nav button{border:0;background:transparent;color:#a4a7b9;border-radius:19px;padding:9px 2px 7px;font-size:10px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:5px}.nav button .ico{font-size:20px}.nav button.active{color:#a9baff;background:linear-gradient(140deg,#718aff32,#a16bff22);box-shadow:inset 0 0 0 1px #9caeff20}
+.toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);padding:11px 16px;border:1px solid var(--line);border-radius:30px;background:#242638;color:#fff;font-size:12px;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap;z-index:10}.toast.show{opacity:1}
+@media(min-width:520px){.app{padding-left:22px;padding-right:22px}.nav{bottom:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="status"><span>17:36</span><span>●●●　5G　▰ 92%</span></div>
+  <header class="top">
+    <button class="round" onclick="notify('Информация о NOVA')">ⓘ</button>
+    <div style="text-align:center"><div class="brand">NOVA</div><div class="subbrand">COSMIC INTERFACE</div></div>
+    <button class="round" onclick="notify('Профиль скоро появится')">✦</button>
+  </header>
+
+  <main>
+    <section class="page active" id="passwords">
+      <h1>Пароли</h1><div class="lead">Твои проекты и темы — в одном месте</div>
+      <div class="hero">
+        <div class="hero-top"><span>✦ PERSONAL WORKSPACE</span><span class="version">NOVA 1.0</span></div>
+        <div class="hero-title">Твоя коллекция</div>
+        <div class="hero-desc">Создавай, настраивай и храни собственные проекты оформления.</div>
+        <div class="stats"><div class="stat"><b>02</b><span>ПРОЕКТА</span></div><div class="stat"><b>08</b><span>СЛОЁВ</span></div><div class="stat"><b>14 Pro</b><span>УСТРОЙСТВО</span></div></div>
+      </div>
+      <div class="actions"><button class="btn" onclick="notify('Демо: создание проекта')">＋ Новый проект</button><button class="btn secondary" onclick="notify('Демо: импорт .passthm')">⇩ Импорт</button></div>
+      <div class="section-head"><b>Мои проекты</b><span>Все проекты　›</span></div>
+      <div class="grid">
+        <div class="tile" onclick="notify('Открыт проект: Космос')"><div class="tile-icon">✧</div><b>Космическая тема</b><small>iPhone 14 Pro Max · 5 слоёв</small></div>
+        <div class="tile" onclick="notify('Открыт проект: Aurora')"><div class="tile-icon">◈</div><b>Aurora</b><small>iPhone 14 Pro Max · 3 слоя</small></div>
+      </div>
+    </section>
+
+    <section class="page" id="overview">
+      <h1>Обзор</h1><div class="lead">Открой идеи и работы сообщества</div>
+      <div class="hero"><div class="hero-top"><span>✦ DISCOVER</span><span class="version">LIVE</span></div><div class="hero-title">Исследуй новое</div><div class="hero-desc">Подборка обоев, тем и визуальных эффектов.</div></div>
+      <div class="section-head"><b>Популярное</b><span>Смотреть всё　›</span></div>
+      <div class="feed">
+        <div class="post" onclick="notify('Демо: просмотр публикации')"><div class="post-art">🌌</div><div class="post-info"><b>Midnight orbit</b><small>Обои · 1.2k просмотров</small></div></div>
+        <div class="post" onclick="notify('Демо: просмотр публикации')"><div class="post-art">🪐</div><div class="post-info"><b>Solar flare</b><small>Тема пароля · 860 просмотров</small></div></div>
+        <div class="post" onclick="notify('Демо: просмотр публикации')"><div class="post-art">🌙</div><div class="post-info"><b>Moonlight</b><small>Обои · 640 просмотров</small></div></div>
+        <div class="post" onclick="notify('Демо: просмотр публикации')"><div class="post-art">✨</div><div class="post-info"><b>Stardust</b><small>Эффекты · 510 просмотров</small></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="wallpapers">
+      <h1>Обои</h1><div class="lead">Твои сохранённые и созданные проекты</div>
+      <div class="actions"><button class="btn" onclick="notify('Демо: создать проект обоев')">＋ Создать проект</button><button class="btn secondary" onclick="notify('Демо: импорт .tendies')">⇩ Импорт</button></div>
+      <div class="glassbox">
+        <div class="project" onclick="notify('Открыт проект jeje')"><div class="thumb">🌆</div><div><b>jeje</b><small>5 слоёв · Сегодня, 17:32</small></div><span class="chev">›</span></div>
+        <div class="project" onclick="notify('Открыт проект Зима')"><div class="thumb">❄️</div><div><b>Зима применяе...</b><small>4 слоя · Сегодня, 08:58</small></div><span class="chev">›</span></div>
+        <div class="project" onclick="notify('Открыт проект Rust')"><div class="thumb">🎮</div><div><b>рустэк</b><small>5 слоёв · Вчера, 23:48</small></div><span class="chev">›</span></div>
+        <div class="project" onclick="notify('Открыт проект OO')"><div class="thumb">🌒</div><div><b>оо</b><small>3 слоя · Вчера, 23:37</small></div><span class="chev">›</span></div>
+      </div>
+    </section>
+
+    <section class="page" id="settings">
+      <h1>Настройки</h1><div class="lead">Персонализируй своё пространство</div>
+      <div class="glassbox">
+        <div class="setting" onclick="notify('Выбор языка — демо')"><div class="setting-icon">◎</div><div><b>Язык</b><small>Русский</small></div><span class="chev">›</span></div>
+        <div class="setting" onclick="notify('Оформление — демо')"><div class="setting-icon">✧</div><div><b>Оформление</b><small>Cosmic dark · Glass</small></div><span class="chev">›</span></div>
+      </div>
+      <div class="section-head"><b>Управление</b></div>
+      <div class="glassbox">
+        <div class="setting" onclick="notify('Демо: применить стороннюю тему')"><div class="setting-icon">⇩</div><div><b>Применить сторонний файл</b><small>Импорт оформления</small></div><span class="chev">›</span></div>
+        <div class="setting" onclick="notify('Демо: сброс коллекций')"><div class="setting-icon">↶</div><div><b>Сбросить коллекции</b><small>Управление сохранёнными данными</small></div><span class="chev">›</span></div>
+        <div class="setting" onclick="notify('Демо: проверка доступа')"><div class="setting-icon">⬡</div><div><b>Проверка доступа</b><small>Состояние разрешений</small></div><span class="chev">›</span></div>
+      </div>
+      <div class="section-head"><b>Дополнительно</b></div>
+      <div class="glassbox"><div class="setting" onclick="notify('Недавно удалённые — демо')"><div class="setting-icon">⌫</div><div><b>Недавно удалённые</b></div><span class="chev">›</span></div></div>
+    </section>
+  </main>
+</div>
+<nav class="nav">
+  <button class="active" data-page="passwords"><span class="ico">▦</span>Пароли</button>
+  <button data-page="wallpapers"><span class="ico">▧</span>Обои</button>
+  <button data-page="overview"><span class="ico">◉</span>Обзор</button>
+  <button data-page="settings"><span class="ico">⚙</span>Настройки</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const buttons=[...document.querySelectorAll('.nav button')];
+buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
+let timer;function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('show'),1900)}
+</script>
+</body></html>
